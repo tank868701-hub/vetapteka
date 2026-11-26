@@ -1,0 +1,19 @@
+VETAPTEKA ILOVASINI O'RNATISH
+
+1-qism. Internetga joylash (kompyuterda, bir marta)
+1. github.com saytida bepul hisob oching.
+2. Yuqoridagi "+" > "New repository". Nomi: vetapteka. "Public" tanlangan bo'lsin. "Create repository" ni bosing.
+3. Ochilgan sahifada "uploading an existing file" havolasini bosing.
+4. Arxivdan chiqargan 6 ta faylni (index.html, sw.js, manifest.json, zxing.min.js, icon-192.png, icon-512.png) oynaga sudrab tashlang. "Commit changes" ni bosing.
+5. Settings > Pages. "Branch" qismida "main" va "/ (root)" ni tanlab "Save" ni bosing.
+6. 1-2 daqiqadan keyin manzil chiqadi: https://SIZNING-LOGIN.github.io/vetapteka/
+
+2-qism. Telefonga o'rnatish
+Android: Chrome'da manzilni oching > o'ng yuqoridagi ⋮ > "Ilovani o'rnatish" yoki "Bosh ekranga qo'shish".
+iPhone: Safari'da oching > "Ulashish" tugmasi > "Bosh ekranga".
+Birinchi ochganda kameraga ruxsat bering.
+
+Muhim
+- Ma'lumotlar faqat telefonda saqlanadi, GitHub'ga yuborilmaydi.
+- Haftada bir marta: Hisobot > "Zaxira nusxa olish" va faylni Telegram'ga saqlang.
+- Telefon almashsa: yangi telefonda ilovani o'rnating > Hisobot > "Zaxiradan tiklash".
