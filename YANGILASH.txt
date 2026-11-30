@@ -1,0 +1,14 @@
+VETAPTEKA — YANGI VERSIYANI O'RNATISH
+
+Faqat 2 ta fayl o'zgardi: index.html va sw.js
+
+1. github.com/tank868701-hub/vetapteka sahifasini oching.
+2. "Add file" > "Upload files" ni bosing.
+3. index.html va sw.js fayllarini tanlang (eski fayllar ustidan yoziladi).
+4. "Commit changes" ni bosing.
+5. 1-2 daqiqa kuting.
+6. Telefonda ilovani ikki marta yopib oching. Yangi versiya o'zi yuklanadi.
+   Pastki panelda "Qarzlar" yorlig'i ko'rinsa — yangilandi.
+
+Ma'lumotlaringiz (dorilar, sotuvlar) o'chmaydi.
+Ehtiyot uchun yangilashdan oldin: Hisobot > "Zaxira nusxa olish".
