@@ -1,19 +1,16 @@
-VETAPTEKA ILOVASINI O'RNATISH
+VETAPTEKA — TO'LIQ O'RNATISH (oxirgi versiya)
 
-1-qism. Internetga joylash (kompyuterda, bir marta)
-1. github.com saytida bepul hisob oching.
-2. Yuqoridagi "+" > "New repository". Nomi: vetapteka. "Public" tanlangan bo'lsin. "Create repository" ni bosing.
-3. Ochilgan sahifada "uploading an existing file" havolasini bosing.
-4. Arxivdan chiqargan 6 ta faylni (index.html, sw.js, manifest.json, zxing.min.js, icon-192.png, icon-512.png) oynaga sudrab tashlang. "Commit changes" ni bosing.
-5. Settings > Pages. "Branch" qismida "main" va "/ (root)" ni tanlab "Save" ni bosing.
-6. 1-2 daqiqadan keyin manzil chiqadi: https://SIZNING-LOGIN.github.io/vetapteka/
+1. Arxivni oching: o'ng tugma > "Извлечь все".
+2. Brauzerda oching: github.com/tank868701-hub/vetapteka/upload/main
+3. "choose your files" > papkada Ctrl+A (hamma fayl) > "Открыть".
+4. Pastdagi yashil "Commit changes" ni bosing.
+5. 1-2 daqiqa kuting. Telefonda ilovani 2 marta yopib oching.
 
-2-qism. Telefonga o'rnatish
-Android: Chrome'da manzilni oching > o'ng yuqoridagi ⋮ > "Ilovani o'rnatish" yoki "Bosh ekranga qo'shish".
-iPhone: Safari'da oching > "Ulashish" tugmasi > "Bosh ekranga".
-Birinchi ochganda kameraga ruxsat bering.
+Birinchi ochilganda:
+- Ismingizni yozing.
+- Bosh sahifadagi qizil "Egasi PIN-kodi qo'yilmagan" yozuvini bosib, kod qo'ying.
+- Kassa > "Boshlang'ich" — kassadagi pulni kiriting.
+- Hisobot > Sozlamalar — do'kon nomi va ustama foizi.
 
-Muhim
-- Ma'lumotlar faqat telefonda saqlanadi, GitHub'ga yuborilmaydi.
-- Haftada bir marta: Hisobot > "Zaxira nusxa olish" va faylni Telegram'ga saqlang.
-- Telefon almashsa: yangi telefonda ilovani o'rnating > Hisobot > "Zaxiradan tiklash".
+Ikki telefon kerak bo'lsa: GOOGLE-SOZLASH.txt
+Har hafta: Hisobot > "Zaxira nusxa olish".

@@ -1,4 +1,4 @@
-const C='vet-v9',F=['./','index.html','zxing.min.js','manifest.json','icon-192.png','icon-512.png','tabiat.svg','jspdf.min.js','jspdf-jadval.min.js','pdf-shrift.js'];
+const C='vet-v12',F=['./','index.html','zxing.min.js','manifest.json','ikonka-192.png','ikonka-512.png','ikonka-mask-192.png','ikonka-mask-512.png','ikonka-apple.png','tabiat.svg','jspdf.min.js','jspdf-jadval.min.js','pdf-shrift.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
