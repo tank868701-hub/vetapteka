@@ -1,0 +1,39 @@
+IKKI TELEFONDA BIRGA ISHLASH — GOOGLE JADVALNI ULASH
+(kompyuterda, bir marta, taxminan 10 daqiqa)
+
+A. Jadval yaratish
+1. sheets.google.com saytini oching (Gmail hisobingiz bilan).
+2. "Пустая таблица" (Blank) ni bosing. Nomini "Vetapteka baza" qiling.
+
+B. Skriptni qo'yish
+3. Menyudan: "Расширения" (Extensions) > "Apps Script".
+4. Ochilgan oynadagi bor yozuvni to'liq o'chiring.
+5. google-skript.gs faylini Bloknot bilan oching, hammasini nusxalab, o'sha oynaga joylang.
+6. 3-qatordagi '1234' ni o'zingiz o'ylagan PIN-kodga almashtiring (masalan '5728').
+7. Saqlash belgisini (disk) bosing.
+
+C. Ishga tushirish
+8. O'ng tepada "Развернуть" (Deploy) > "Новое развертывание" (New deployment).
+9. Tishli g'ildirak belgisini bosib "Веб-приложение" (Web app) ni tanlang.
+10. "Запуск от имени" (Execute as): "Я" (Me)
+    "У кого есть доступ" (Who has access): "Все" (Anyone)
+11. "Развернуть" (Deploy) ni bosing.
+12. Ruxsat so'raydi: "Предоставить доступ" > hisobingizni tanlang >
+    "Google не проверил это приложение" chiqsa: "Дополнительно" (Advanced) >
+    "Перейти на страницу ..." > "Разрешить" (Allow).
+    Bu sizning o'zingizning skriptingiz, xavfli emas.
+13. "Веб-приложение" ostidagi manzilni nusxalang. U .../exec bilan tugaydi.
+    Uni o'zingizga Telegram'ga yuboring.
+
+D. Telefonlarni ulash
+14. AVVAL ma'lumotlar bor telefonda: Hisobot > Sozlamalar > "Sozlash".
+    Manzilni, PIN-kodni va ismingizni yozib "Ulash" ni bosing.
+    Tepada "● Sinxron" yashil yozuvi chiqadi.
+15. KEYIN ikkinchi telefonda ham ilovani o'rnating va xuddi shunday ulang
+    (o'z ismi bilan). Birinchi telefondagi hamma narsa unga o'zi tushadi.
+    Ikkinchi telefonda ulashdan oldin hech narsa kiritmang.
+
+Eslatma
+- Jadvalning "baza" varag'ida har bir amal qator bo'lib ko'rinadi. U yerda hech narsani o'zgartirmang.
+- Manzil va PIN-kodni begonaga bermang.
+- Internet bo'lmasa ilova ishlayveradi, internet kelganda o'zi yuboradi.
