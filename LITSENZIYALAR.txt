@@ -1,0 +1,5 @@
+Ilovada ishlatilgan bepul kutubxonalar:
+- ZXing (shtrix-kod o'qish) — Apache License 2.0
+- jsPDF (PDF yaratish) — MIT License
+- jsPDF-AutoTable (PDF jadvallari) — MIT License
+- Roboto shrifti (PDF uchun, qisqartirilgan) — Apache License 2.0

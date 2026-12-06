@@ -1,8 +1,8 @@
-YANGILASH — 5 ta faylni yuklang (dizayn yangilanishini hali yuklamagan bo'lsangiz ham shu yetadi):
-index.html, sw.js, manifest.json, icon-192.png, icon-512.png
+YANGILASH — papkadagi HAMMA fayllarni yuklang (11 ta):
+index.html, sw.js, manifest.json, icon-192.png, icon-512.png, zxing.min.js,
+tabiat.svg, jspdf.min.js, jspdf-jadval.min.js, pdf-shrift.js, LITSENZIYALAR.txt
 
-1. Avval telefonda: Hisobot > "Zaxira nusxa olish".
-2. GitHub > vetapteka > Add file > Upload files > 5 faylni tanlang > Commit changes
-3. Telefonda ilovani 2 marta yopib oching.
-4. Ilova ismingizni so'raydi — yozing. Ikkinchi telefonda o'sha telefon egasining ismini yozing.
-5. Do'kon nomini o'zgartirish: bosh sahifada tepadagi nom ustiga (yoki qalam belgisiga) bosing.
+1. github.com/tank868701-hub/vetapteka/upload/main
+2. choose your files > papkada Ctrl+A > Открыть > Commit changes
+3. 1-2 daqiqa kutib, telefonda ilovani 2 marta yopib oching.
+4. Hisobot > "PDF saqlash" yoki "Excel saqlash" — fayl Telegram yoki boshqa joyga yuboriladi.

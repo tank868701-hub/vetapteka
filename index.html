@@ -135,8 +135,11 @@ textarea{min-height:140px;resize:vertical}
 body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-.005em}
 .wrap{padding-top:0}
 .hero{margin:0 -16px;padding:calc(16px + env(safe-area-inset-top)) 20px 64px;color:#fff;border-radius:0 0 32px 32px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='white' fill-opacity='.08' transform='rotate(-18 36 36)'%3E%3Cellipse cx='36' cy='44' rx='10' ry='8.5'/%3E%3Ccircle cx='23' cy='31' r='4.6'/%3E%3Ccircle cx='31' cy='23' r='4.6'/%3E%3Ccircle cx='41' cy='23' r='4.6'/%3E%3Ccircle cx='49' cy='31' r='4.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,radial-gradient(120% 90% at 100% 0%,#1b9a7d 0%,transparent 55%),linear-gradient(160deg,var(--brand2),var(--brand));box-shadow:0 10px 30px -12px rgb(15 92 77/.6)}
-.hero h1{color:rgb(255 255 255/.75);margin-top:18px}
+  background:url("tabiat.svg") center bottom/cover no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='white' fill-opacity='.08' transform='rotate(-18 36 36)'%3E%3Cellipse cx='36' cy='44' rx='10' ry='8.5'/%3E%3Ccircle cx='23' cy='31' r='4.6'/%3E%3Ccircle cx='31' cy='23' r='4.6'/%3E%3Ccircle cx='41' cy='23' r='4.6'/%3E%3Ccircle cx='49' cy='31' r='4.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,radial-gradient(120% 90% at 100% 0%,#1b9a7d 0%,transparent 55%),linear-gradient(160deg,var(--brand2),var(--brand));box-shadow:0 10px 30px -12px rgb(15 92 77/.6)}
+.hero h1{color:rgb(255 255 255/.8);margin-top:18px}
+.hero{padding-bottom:96px!important;text-shadow:0 1px 10px rgb(0 0 0/.25);background:url("tabiat.svg") center bottom/cover no-repeat,#0c4a40!important}
+#lock{background:url("tabiat.svg") center bottom/cover no-repeat,#0c4a40!important}
+body{background:linear-gradient(180deg,light-dark(#e6f4ec,#0a1512) 0,var(--bg) 420px) fixed}
 .hero .big{color:#fff;font-size:clamp(38px,11vw,54px);letter-spacing:-.02em}
 .hero .sub{color:rgb(255 255 255/.8)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
@@ -191,6 +194,12 @@ nav .fab:active{transform:scale(.94)}
 .wrap{padding-bottom:120px}
 .toast{bottom:110px;border-radius:14px}
 input+.list,.seg+.list,select+.list{margin-top:10px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.crow b{font-weight:600;overflow-wrap:anywhere;display:block}
+.crow .x{margin-right:-10px;justify-self:end}
+.cpr{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--mute)}
+.cpr input{width:min(120px,100%);min-height:44px;padding:6px 10px}
+.step input{width:58px}
 </style>
 </head>
 <body>
@@ -264,7 +273,7 @@ input+.list,.seg+.list,select+.list{margin-top:10px}
     <div id="daysWrap"><h2>Kunlar bo'yicha</h2><div class="scroll"><table id="days"></table></div></div>
     <h2>Eng ko'p sotilgan</h2>
     <div id="top"></div>
-    <button class="btn ghost wide" id="bRepCsv">Shu hisobotni Excel uchun saqlash</button>
+    <div class="row2"><button class="btn wide" id="bRepPdf">📄 PDF saqlash</button><button class="btn ghost wide" id="bRepXls">📊 Excel saqlash</button></div>
     <h2>Sozlamalar</h2>
     <div class="box">
       <b>O'zgarishlar jurnali</b>
@@ -285,7 +294,7 @@ input+.list,.seg+.list,select+.list{margin-top:10px}
       <b>Zaxira nusxa</b>
       <div id="bkInfo" class="sub"></div>
       <button class="btn wide" id="bExport">Zaxira nusxa olish</button>
-      <button class="btn ghost wide" id="bCsv">Qoldiqni Excel uchun saqlash</button>
+      <div class="row2"><button class="btn ghost wide" id="bStPdf">Qoldiq: PDF</button><button class="btn ghost wide" id="bStXls">Qoldiq: Excel</button></div>
       <button class="btn ghost wide" id="bImport">Zaxiradan tiklash</button>
     </div>
   </section>
@@ -632,8 +641,8 @@ function updTotals(){let t=0;cart.forEach(it=>t+=it.q*it.price);const el=$('#cTo
   const w=[];cart.forEach((it,id)=>{if(it.q>stockOf(id))w.push(pname(id))});const ww=$('#cWarn');if(ww)ww.textContent=w.length?'Qoldiqdan ko\'p: '+w.join(', '):''}
 function renderCart(){
   const body=$('#cartBody');if(!body)return;
-  const rows=[...cart.entries()].map(([id,it])=>`<div class="cartrow"><div><b>${esc(pname(id))}</b><span class="meta">qoldiq ${stockOf(id)} · narx <input data-cp="${esc(id)}" type="number" inputmode="numeric" value="${it.price}" style="width:96px;min-height:34px;padding:4px 8px;display:inline-block"></span></div>
-    <div class="step"><button data-cst="${esc(id)}|-1">−</button><input data-cq="${esc(id)}" type="number" inputmode="decimal" value="${it.q}"><button data-cst="${esc(id)}|1">+</button></div><button class="x" data-crm="${esc(id)}" aria-label="Olib tashlash">×</button></div>`).join('');
+  const rows=[...cart.entries()].map(([id,it])=>`<div class="crow"><div><b>${esc(pname(id))}</b><span class="meta">qoldiq ${stockOf(id)}</span></div><button class="x" data-crm="${esc(id)}" aria-label="Olib tashlash">×</button>
+    <label class="cpr">Narx <input data-cp="${esc(id)}" type="number" inputmode="numeric" value="${it.price}"></label><div class="step"><button data-cst="${esc(id)}|-1">−</button><input data-cq="${esc(id)}" type="number" inputmode="decimal" value="${it.q}"><button data-cst="${esc(id)}|1">+</button></div></div>`).join('');
   body.innerHTML=`<h3 style="margin-top:16px">Savat <span class="pill">${cart.size} xil</span></h3>${rows||'<p class="empty">Savat bo\'sh — shtrix-kodni kameraga tuting</p>'}
   <div class="total" id="cTot"></div><div class="note" id="cWarn" style="color:var(--red)"></div>
   <label>To'lov</label><div class="seg two"><button data-pay="cash" class="${cartPay==='cash'?'on':''}">Naqd / karta</button><button data-pay="debt" class="${cartPay==='debt'?'on':''}">Qarzga</button></div>
@@ -1057,11 +1066,117 @@ const csvq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 const csv=rows=>'﻿'+rows.map(r=>r.map(csvq).join(';')).join('\r\n');
 $('#bExport').addEventListener('click',async()=>{const o={app:'vetapteka',v:3,date:today()};KINDS.forEach(k=>o[k]=[...D[k].values()]);
   if(await giveFile('vetapteka-'+today()+'.json',JSON.stringify(o),'application/json')){try{localStorage.setItem(KEY+'-bk',today())}catch(e){}render();toast('Zaxira tayyor')}});
-$('#bCsv').addEventListener('click',()=>giveFile('qoldiq-'+today()+'.csv',csv([['Nomi','Shtrix-kod','Qoldiq','O\'lchov','Kelish narxi','Sotish narxi','Eng yaqin muddat']].concat(prods().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p.name,p.code,stockOf(p.id),p.unit,p.buy,p.sell,nearestExp(p.id)||'']))),'text/csv'));
-$('#bRepCsv').addEventListener('click',()=>{const[f,t]=range();const H=['Kun','Naqd savdo','Qarzga sotilgan','Xaridorlar to\'ladi','Qaytarilgan','Xarajat','Ta\'minotchiga to\'landi','Kassaga kirdi','Kassadan chiqdi','Tovar kirimi','Foyda'];
-  const row=(k,x)=>[k,x.cash,x.debt,x.pays,x.retCash+x.retDebt,x.exp,x.supPaid,x.kIn,x.kOut,x.buy,Math.round(x.profit)];
-  const rows=[H];const d=new Date(f+'T00:00');while(ymd(d)<=t){const k=ymd(d);rows.push(row(k,calc(k,k)));d.setDate(d.getDate()+1)}
-  rows.push(row('JAMI',calc(f,t)));giveFile('hisobot-'+f+'_'+t+'.csv',csv(rows),'text/csv')});
+
+
+/* ---------- PDF va Excel ---------- */
+const loaded={};
+function loadScript(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>{delete loaded[src];no(new Error('yuklanmadi'))};document.head.appendChild(sc)}))}
+async function ensurePdf(){await loadScript('jspdf.min.js');await loadScript('jspdf-jadval.min.js');await loadScript('pdf-shrift.js')}
+const N=v=>Math.round(+v||0);
+const nn=v=>N(v).toLocaleString('ru-RU');
+function periodData(f,t){
+  const inR=d=>d>=f&&d<=t;
+  const sales=[],ins=[],exps=[],byProd={};
+  vals('m').forEach(m=>{if(!inR(m.d)||m.p==='p_old')return;const p=get('p',m.p);
+    if(m.t==='out'||m.t==='ret'){const s=get('s',m.s)||{};const sg=m.t==='ret'?-1:1;sales.push([m.d,hm(m.ts),pname(m.p),sg*m.q,N(m.price),sg*N(m.q*m.price),m.t==='ret'?'Qaytarildi':s.pay==='debt'?'Qarzga':'Naqd',s.pay==='debt'?custName(s.c):'',(m.t==='ret'?m.by:s.by)||'']);
+      const b=byProd[m.p]||(byProd[m.p]={q:0,sum:0});b.q+=sg*m.q;b.sum+=sg*m.q*m.price}
+    if(m.t==='in'){const pu=get('pur',m.pur);ins.push([m.d,pu?supName(pu.sup):'',pname(m.p),m.q,N(m.price),N(m.q*m.price),m.exp||'',m.by||''])}});
+  vals('e').forEach(e=>{if(inR(e.d))exps.push([e.d,e.cat,e.note||'',N(e.amt),e.by||''])});
+  sales.sort((a,b)=>(a[0]+a[1]).localeCompare(b[0]+b[1]));ins.sort((a,b)=>a[0].localeCompare(b[0]));exps.sort((a,b)=>a[0].localeCompare(b[0]));
+  const top=Object.entries(byProd).filter(x=>x[1].q>0).sort((a,b)=>b[1].sum-a[1].sum);
+  const days=[];const d=new Date(f+'T00:00');while(ymd(d)<=t){const k=ymd(d);const x=calc(k,k);if(x.checks||x.kIn||x.kOut||x.buy)days.push([k,x]);d.setDate(d.getDate()+1)}
+  const debtors=vals('c').map(c=>[c.name,c.phone||'',N(custDebt(c.id))]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
+  const supd=vals('sup').map(c=>[c.name,c.phone||'',N(supDebt(c.id))]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
+  return{r:calc(f,t),sales,ins,exps,top,days,debtors,supd}}
+function flowRows(r){return[['Naqd savdo',N(r.cash)],['Xaridorlar qarz to\'ladi',N(r.pays)],['Kassaga qo\'yildi',N(r.ownIn)],['Ortiqcha (kassa sanashda)',N(r.cntPlus)],['JAMI KASSAGA KIRDI',N(r.kIn)],
+  ['Ta\'minotchilarga to\'landi',-N(r.supPaid)],['Xarajatlar',-N(r.exp)],['Qaytarilgan (naqd)',-N(r.retCash)],['Kassadan olindi (egasi)',-N(r.ownOut)],['Kamomad (kassa sanashda)',-N(r.cntMinus)],['JAMI KASSADAN CHIQDI',-N(r.kOut)],
+  ['Qarzga sotilgan',N(r.debt)],['Tovar kirimi (kelish narxida)',N(r.buy)],['Ta\'minotchiga yangi qarz',N(r.supDebtNew)],['Ombor farqi (inventarizatsiya)',N(r.adj)],['SOF SAVDO',N(r.rev)],['FOYDA',N(r.profit)]].filter(x=>x[1]!==0||/JAMI|SOF|FOYDA|Naqd savdo|Xarajat/.test(x[0]))}
+function stockRows(){return prods().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{const s=stockOf(p.id);return[p.name,p.code||'',s,p.unit||'dona',N(p.buy),N(p.sell),N(Math.max(0,s)*(+p.buy||0)),nearestExp(p.id)||'']})}
+const fname=(base,ext)=>`${(CF().shop||'Vetapteka').replace(/[^\wА-Яа-яЁёʻ'’ -]/g,'').trim().replace(/\s+/g,'-')}-${base}.${ext}`;
+
+async function pdfMake(title,sub,build,file){
+  toast('PDF tayyorlanmoqda…');
+  try{await ensurePdf()}catch(e){return toast('PDF kutubxonasi yuklanmadi. Internetni yoqib, qayta urinib ko\'ring')}
+  const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  doc.addFileToVFS('R.ttf',VET_FONTS.r);doc.addFont('R.ttf','R','normal');doc.addFileToVFS('B.ttf',VET_FONTS.b);doc.addFont('B.ttf','R','bold');doc.setFont('R','normal');
+  const W=210;doc.setFillColor(15,92,77);doc.rect(0,0,W,30,'F');doc.setFillColor(43,134,80);doc.rect(0,26,W,4,'F');
+  doc.setTextColor(255,255,255);doc.setFont('R','bold');doc.setFontSize(18);doc.text(CF().shop||'Vetapteka',14,14);
+  doc.setFont('R','normal');doc.setFontSize(10.5);doc.text(title+' · '+sub,14,22);
+  doc.setFontSize(9);doc.text('Yaratildi: '+nice(today())+' '+hm(Date.now())+(S.who?' · '+S.who:''),W-14,14,{align:'right'});
+  doc.setTextColor(16,32,27);
+  const ctx={doc,y:38,
+    sect(t){if(this.y>262){doc.addPage();this.y=18}doc.setFont('R','bold');doc.setFontSize(12);doc.setTextColor(15,92,77);doc.text(t,14,this.y);doc.setTextColor(16,32,27);this.y+=3},
+    table(head,body,numCols,opts={}){doc.autoTable({startY:this.y,head:[head],body,theme:'grid',margin:{left:14,right:14},
+      styles:{font:'R',fontSize:8.6,cellPadding:1.8,lineColor:[220,232,226],lineWidth:.2,textColor:[16,32,27]},
+      headStyles:{fillColor:[19,130,107],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[243,248,246]},
+      columnStyles:Object.fromEntries((numCols||[]).map(i=>[i,{halign:'right'}])),
+      didParseCell:d=>{if(d.section==='body'&&opts.boldIf&&opts.boldIf(d.row.raw)){d.cell.styles.fontStyle='bold';d.cell.styles.fillColor=[226,242,233]}},...opts.x});
+      this.y=doc.lastAutoTable.finalY+9},
+    cards(items){const w=(W-28-3*(items.length-1))/items.length;items.forEach(([k,v],i)=>{const x=14+i*(w+3);doc.setFillColor(i===0?19:243,i===0?130:248,i===0?107:246);doc.roundedRect(x,this.y,w,18,2.5,2.5,'F');
+      doc.setTextColor(i===0?255:16,i===0?255:32,i===0?255:27);doc.setFont('R','bold');doc.setFontSize(12.5);doc.text(v,x+3.5,this.y+8.5);doc.setFont('R','normal');doc.setFontSize(7.8);doc.text(k,x+3.5,this.y+14.5)});doc.setTextColor(16,32,27);this.y+=26}};
+  build(ctx);
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('R','normal');doc.setFontSize(8);doc.setTextColor(120,135,130);doc.text(`${CF().shop||'Vetapteka'} · ${title}`,14,290);doc.text(`${i} / ${n}`,W-14,290,{align:'right'})}
+  await giveFile(file,doc.output('blob'),'application/pdf');writeLog([],'PDF saqlandi: '+title+' ('+sub+')','new')}
+
+function pdfReport(){const[f,t,label]=range();const P=periodData(f,t),r=P.r;
+  pdfMake('Hisobot',label,c=>{
+    c.cards([['Sof savdo',fmt(r.rev)],['Foyda',fmt(r.profit)],['Kassa: kirdi − chiqdi',sgn(r.kassa)],['Cheklar',r.checks+' ta']]);
+    c.sect('Pul harakati');c.table(['Ko\'rsatkich','Summa'],flowRows(r).map(([k,v])=>[k,sgn(v)]),[1],{boldIf:row=>/JAMI|SOF|FOYDA/.test(row[0])});
+    if(f!==t&&P.days.length){c.sect('Kunlar bo\'yicha');c.table(['Kun','Savdo','Kassaga kirdi','Kassadan chiqdi','Foyda'],P.days.map(([k,x])=>[nice(k),nn(x.rev),nn(x.kIn),nn(x.kOut),nn(x.profit)]).concat([['JAMI',nn(r.rev),nn(r.kIn),nn(r.kOut),nn(r.profit)]]),[1,2,3,4],{boldIf:row=>row[0]==='JAMI'})}
+    const sl=Object.entries(r.sellers);if(sl.length&&!(sl.length===1&&sl[0][0]==='—')){c.sect('Sotuvchilar bo\'yicha');c.table(['Sotuvchi','Cheklar','Savdo','Kassa farqi'],sl.map(([n,x])=>[n==='—'?'Ismsiz':n,x.n,nn(x.rev),x.counts?(x.cnt?sgn(x.cnt):'to\'g\'ri'):'—']),[1,2,3])}
+    if(P.top.length){c.sect('Eng ko\'p sotilgan dorilar');c.table(['#','Dori','Soni','Summa'],P.top.slice(0,15).map(([id,x],i)=>[i+1,pname(id),x.q,nn(x.sum)]),[2,3])}
+    if(P.exps.length){c.sect('Xarajatlar');c.table(['Sana','Turi','Izoh','Summa','Kim'],P.exps.map(e=>[nice(e[0]),e[1],e[2],nn(e[3]),e[4]]),[3])}
+    if(P.debtors.length){c.sect('Xaridorlar qarzi (bugungi holat)');c.table(['Xaridor','Telefon','Qarzi'],P.debtors.map(x=>[x[0],x[1],nn(x[2])]).concat([['JAMI','',nn(P.debtors.reduce((a,x)=>a+x[2],0))]]),[2],{boldIf:row=>row[0]==='JAMI'})}
+    if(P.supd.length){c.sect('Ta\'minotchilarga qarzimiz (bugungi holat)');c.table(['Ta\'minotchi','Telefon','Qarz'],P.supd.map(x=>[x[0],x[1],nn(x[2])]).concat([['JAMI','',nn(P.supd.reduce((a,x)=>a+x[2],0))]]),[2],{boldIf:row=>row[0]==='JAMI'})}
+    const warn=prods().filter(p=>stockOf(p.id)<=(p.min||0)||(stockOf(p.id)>0&&nearestExp(p.id)&&daysTo(nearestExp(p.id))<=30));
+    if(warn.length){c.sect('Diqqat: kam qolgan va muddati yaqin dorilar');c.table(['Dori','Qoldiq','Holat'],warn.map(p=>{const e=nearestExp(p.id),s=stockOf(p.id);return[p.name,s,[s<=(p.min||0)?'kam qoldi':'',e&&daysTo(e)<=30?(daysTo(e)<0?'muddati o\'tgan':'muddat '+e):''].filter(Boolean).join(', ')]}),[1])}
+  },fname('hisobot-'+f+(f!==t?'_'+t:''),'pdf'))}
+function pdfStock(){const rows=stockRows();const tot=rows.reduce((a,x)=>a+x[6],0);
+  pdfMake('Qoldiq',nice(today()),c=>{c.cards([['Dorilar soni',rows.length+' xil'],['Ombordagi tovar (kelish narxida)',fmt(tot)]]);
+    c.table(['Nomi','Qoldiq','O\'lchov','Kelish','Sotish','Qiymati','Muddat'],rows.map(x=>[x[0],x[2],x[3],nn(x[4]),nn(x[5]),nn(x[6]),x[7]]).concat([['JAMI','','','','',nn(tot),'']]),[1,3,4,5],{boldIf:row=>row[0]==='JAMI'})},fname('qoldiq-'+today(),'pdf'))}
+
+/* --- .xlsx yozish (kutubxonasiz) --- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipBlob(files,type){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(f=>{const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,c=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length});
+  const cs=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type})}
+const xe=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colN=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+function xlsx(sheets){
+  const ws=sheets.map(sh=>{const rows=sh.rows.map((row,ri)=>{const st=row.st||(ri===0&&!sh.noHead?'h':'');const cells=(row.c||row).map((v,ci)=>{const ref=colN(ci)+(ri+1);if(v===null||v===undefined||v==='')return st?`<c r="${ref}" s="${st==='h'?1:st==='t'?3:5}"/>`:'';
+      if(typeof v==='number'&&isFinite(v))return `<c r="${ref}" s="${st==='h'?1:st==='t'?4:st==='title'?5:2}"><v>${v}</v></c>`;
+      return `<c r="${ref}" t="inlineStr" s="${st==='h'?1:st==='t'?3:st==='title'?5:0}"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('');return `<row r="${ri+1}">${cells}</row>`}).join('');
+    const hr=sh.noHead?'':'<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${hr}<cols>${(sh.w||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData></worksheet>`});
+  const nm=sheets.map((s,i)=>xe(s.name.replace(/[\[\]:*?\/\\]/g,'').slice(0,31)||'Varaq'+(i+1)));
+  const files=[
+    {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${ws.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+    {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${nm.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ws.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${ws.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0F5C4D"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF13826B"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2F2E9"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="1" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`}];
+  ws.forEach((x,i)=>files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:x}));
+  return zipBlob(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+async function xlsReport(){const[f,t,label]=range();const P=periodData(f,t),r=P.r;
+  const umumiy=[{c:[(CF().shop||'Vetapteka')+' — hisobot: '+label],st:'title'},{c:['Yaratildi: '+nice(today())+' '+hm(Date.now())+(S.who?' · '+S.who:'')]},[],{c:['Ko\'rsatkich','Summa (so\'m)'],st:'h'}].concat(flowRows(r).map(([k,v])=>/JAMI|SOF|FOYDA/.test(k)?{c:[k,v],st:'t'}:[k,v])).concat([[],['Cheklar soni',r.checks]]);
+  const sheets=[{name:'Umumiy',w:[38,18],rows:umumiy,noHead:true},
+    {name:'Kunlar',w:[12,14,14,14,14,14,16,16,16,14,14],rows:[['Kun','Naqd savdo','Qarzga','Qarz to\'lovlari','Qaytarilgan','Xarajat','Ta\'minotchiga to\'landi','Kassaga kirdi','Kassadan chiqdi','Tovar kirimi','Foyda']].concat(P.days.map(([k,x])=>[k,N(x.cash),N(x.debt),N(x.pays),N(x.retCash+x.retDebt),N(x.exp),N(x.supPaid),N(x.kIn),N(x.kOut),N(x.buy),N(x.profit)])).concat([{c:['JAMI',N(r.cash),N(r.debt),N(r.pays),N(r.retCash+r.retDebt),N(r.exp),N(r.supPaid),N(r.kIn),N(r.kOut),N(r.buy),N(r.profit)],st:'t'}])},
+    {name:'Sotuvlar',w:[12,7,34,8,12,14,12,18,12],rows:[['Sana','Vaqt','Dori','Soni','Narx','Summa','To\'lov','Xaridor','Sotuvchi']].concat(P.sales).concat([{c:['JAMI','','','',null,P.sales.reduce((a,x)=>a+x[5],0),'','',''],st:'t'}])},
+    {name:'Kirim',w:[12,22,34,8,14,14,12,12],rows:[['Sana','Ta\'minotchi','Dori','Soni','Kelish narxi','Summa','Muddat','Kim']].concat(P.ins).concat([{c:['JAMI','','','',null,P.ins.reduce((a,x)=>a+x[5],0),'',''],st:'t'}])},
+    {name:'Xarajatlar',w:[12,24,30,14,12],rows:[['Sana','Turi','Izoh','Summa','Kim']].concat(P.exps).concat([{c:['JAMI','','',P.exps.reduce((a,x)=>a+x[3],0),''],st:'t'}])},
+    {name:'Qarzlar',w:[28,16,16],rows:[['Xaridor','Telefon','Bizga qarzi']].concat(P.debtors).concat([{c:['JAMI','',P.debtors.reduce((a,x)=>a+x[2],0)],st:'t'},[],{c:['Ta\'minotchi','Telefon','Bizning qarzimiz'],st:'h'}]).concat(P.supd).concat([{c:['JAMI','',P.supd.reduce((a,x)=>a+x[2],0)],st:'t'}])},
+    {name:'Qoldiq',w:[34,16,10,10,14,14,16,12],rows:[['Nomi','Shtrix-kod','Qoldiq','O\'lchov','Kelish narxi','Sotish narxi','Qiymati','Muddat']].concat(stockRows())}];
+  await giveFile(fname('hisobot-'+f+(f!==t?'_'+t:''),'xlsx'),xlsx(sheets),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');writeLog([],'Excel saqlandi: hisobot ('+label+')','new')}
+async function xlsStock(){const rows=stockRows();const tot=rows.reduce((a,x)=>a+x[6],0);
+  await giveFile(fname('qoldiq-'+today(),'xlsx'),xlsx([{name:'Qoldiq',w:[34,16,10,10,14,14,16,12],rows:[['Nomi','Shtrix-kod','Qoldiq','O\'lchov','Kelish narxi','Sotish narxi','Qiymati','Muddat']].concat(rows).concat([{c:['JAMI','','','','','',tot,''],st:'t'}])}]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');writeLog([],'Excel saqlandi: qoldiq','new')}
+$('#bRepPdf').addEventListener('click',pdfReport);$('#bRepXls').addEventListener('click',xlsReport);$('#bStPdf').addEventListener('click',pdfStock);$('#bStXls').addEventListener('click',xlsStock);
+
 $('#bImport').addEventListener('click',()=>{$('#imp').value='';$('#imp').click()});
 $('#imp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;

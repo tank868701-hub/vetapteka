@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c4a40"/>
+      <stop offset=".45" stop-color="#18785f"/>
+      <stop offset=".78" stop-color="#5fbf8f"/>
+      <stop offset="1" stop-color="#bfe9c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6c4"/>
+      <stop offset=".35" stop-color="#ffd877" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffd877" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cae7a"/><stop offset="1" stop-color="#3a9a68"/></linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9c62"/><stop offset="1" stop-color="#2c8553"/></linearGradient>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8650"/><stop offset="1" stop-color="#1f6e40"/></linearGradient>
+    <g id="pine"><path d="M0-26 9-8H5L12 4H-12L-5-8H-9Z" fill="#17583c"/><rect x="-1.6" y="4" width="3.2" height="5" fill="#3f2d1f"/></g>
+    <g id="tree"><rect x="-1.8" y="-2" width="3.6" height="11" fill="#4a3424"/><circle cy="-10" r="10" fill="#1e6b45"/><circle cx="-6" cy="-5" r="6.5" fill="#22774c"/><circle cx="6" cy="-6" r="7" fill="#1b6240"/></g>
+    <g id="sheep"><ellipse cx="0" cy="0" rx="8" ry="5.2" fill="#f6f7f2"/><circle cx="-5" cy="-3" r="3.2" fill="#f6f7f2"/><circle cx="4" cy="-3.4" r="3.4" fill="#f6f7f2"/><ellipse cx="8.6" cy="-1.6" rx="2.6" ry="2.1" fill="#3b3b3b"/><rect x="-5" y="4" width="1.4" height="3.6" fill="#3b3b3b"/><rect x="3.5" y="4" width="1.4" height="3.6" fill="#3b3b3b"/></g>
+  </defs>
+  <rect width="400" height="280" fill="url(#sky)"/>
+  <circle cx="318" cy="158" r="78" fill="url(#glow)"/>
+  <circle cx="318" cy="158" r="17" fill="#fff2b3"/>
+  <g fill="#fff" opacity=".18">
+    <ellipse cx="70" cy="62" rx="34" ry="9"/><ellipse cx="92" cy="55" rx="20" ry="9"/>
+    <ellipse cx="230" cy="40" rx="28" ry="7"/><ellipse cx="246" cy="34" rx="15" ry="7"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+    <path d="M150 92q4-4 8 0q4-4 8 0"/><path d="M172 80q3-3 6 0q3-3 6 0"/><path d="M262 104q3-3 6 0q3-3 6 0"/>
+  </g>
+  <path d="M0 176 L40 150 L70 166 L110 132 L150 162 L190 140 L230 165 L270 146 L300 160 L340 138 L400 168 V280 H0Z" fill="#2c8a6c" opacity=".55"/>
+  <path d="M0 196 C60 168 120 182 180 190 S300 166 400 182 V280 H0Z" fill="url(#h3)"/>
+  <use href="#pine" x="38" y="182"/><use href="#pine" x="52" y="186"/><use href="#pine" x="24" y="190"/>
+  <use href="#tree" x="352" y="176"/><use href="#pine" x="372" y="180"/>
+  <path d="M0 224 C80 198 150 212 222 216 S330 202 400 212 V280 H0Z" fill="url(#h2)"/>
+  <use href="#sheep" x="150" y="214"/><use href="#sheep" x="176" y="218" transform="scale(1)"/><use href="#tree" x="262" y="208"/>
+  <path d="M0 252 C90 236 200 246 262 243 S362 232 400 238 V280 H0Z" fill="url(#h1)"/>
+  <g stroke="#2f9a5c" stroke-width="1.2" stroke-linecap="round" opacity=".8">
+    <path d="M30 258l-2-6M34 258l1-7M90 252l-2-5M94 252l1-6M300 248l-2-6M304 248l1-6M352 244l-1-5"/>
+  </g>
+  <g><circle cx="120" cy="250" r="2" fill="#ffe27a"/><circle cx="210" cy="252" r="2" fill="#ffffff"/><circle cx="330" cy="246" r="2" fill="#ffb3c7"/><circle cx="60" cy="256" r="1.8" fill="#ffffff"/></g>
+</svg>
